@@ -88,7 +88,7 @@ def show_pdf(pdf_path):
             style="border: none;"
             type="application/pdf">
         </iframe>
-    """
+    
 
     st.components.v1.html(
         pdf_html,
