@@ -206,7 +206,7 @@ CERTIFICATES = [
             "course and received certificate."
         ),
 
-        "image": "assets/certificate.png"
+        "image": "assets/certificate.pdf"
     }
 ]
 
