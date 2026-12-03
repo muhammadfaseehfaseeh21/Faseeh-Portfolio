@@ -438,26 +438,6 @@ elif page == "Certificates":
             else:
                 st.warning("Certificate file not found.")
 
-
-# =====================================
-# EXPERIENCE PAGE
-# =====================================
-
-elif page == "Experience":
-
-    section_heading(
-        "Experience & Opportunities",
-        "My development journey and career goals."
-    )
-
-    for experience in EXPERIENCE:
-
-    
-
-                
-            
-
-
 # =====================================
 # EXPERIENCE PAGE
 # =====================================
