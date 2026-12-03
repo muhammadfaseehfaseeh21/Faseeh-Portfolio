@@ -87,7 +87,7 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
-    show_image("assets/profile.png")
+    show_image("assets/picture.png")
 
     st.caption("AI Developer | BS CS Student")
 
@@ -388,29 +388,57 @@ elif page == "Certificates":
         "My Certificates",
         "Professional learning and achievements."
     )
+from pathlib import Path
+import base64
 
-    for certificate in CERTIFICATES:
+# Inside Certificates page
 
-        with st.container(border=True):
+for certificate in CERTIFICATES:
 
-            st.subheader(certificate["name"])
+    with st.container(border=True):
 
-            st.write(
-                f'Issued by: {certificate["organization"]}'
-            )
+        st.subheader(certificate["name"])
+        st.write(f'Issued by: {certificate["organization"]}')
+        st.write(certificate["description"])
 
-            st.write(certificate["description"])
+        file_path = Path(certificate["image"])
 
-            if Path(certificate["image"]).exists():
+        if file_path.exists():
 
-                show_image(certificate["image"])
+            if file_path.suffix.lower() == ".pdf":
+
+                pdf_data = base64.b64encode(
+                    file_path.read_bytes()
+                ).decode("utf-8")
+
+                st.markdown(
+                    f"""
+                    <iframe
+                        src="data:application/pdf;base64,{pdf_data}"
+                        width="100%"
+                        height="600"
+                        type="application/pdf">
+                    </iframe>
+                    """,
+                    unsafe_allow_html=True
+                )
+
+                st.download_button(
+                    "Download Certificate",
+                    data=file_path.read_bytes(),
+                    file_name=file_path.name,
+                    mime="application/pdf"
+                )
 
             else:
+                show_image(str(file_path))
 
-                st.info(
-                    "Upload your original certificate "
-                    "to the assets folder."
-                )
+        else:
+            st.warning("Certificate file not found.")
+    
+
+                
+            
 
 
 # =====================================
@@ -471,12 +499,12 @@ elif page == "Contact":
 
     st.write(f"📍 {PERSONAL_INFO['location']}")
 
-    if valid_link("mailto:" + PERSONAL_INFO["email"]):
+    if PERSONAL_INFO["email"]:
 
-        st.link_button(
-            "Send Me an Email",
-            "mailto:" + PERSONAL_INFO["email"]
-        )
+    st.link_button(
+        "Send Me an Email",
+        "mailto:" + PERSONAL_INFO["email"]
+    )
 
     if valid_link(PERSONAL_INFO["github"]):
 
