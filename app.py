@@ -1,6 +1,7 @@
-
 import streamlit as st
 from pathlib import Path
+import base64
+
 
 from data import (
     PERSONAL_INFO,
@@ -378,6 +379,7 @@ elif page == "Projects":
                     )
 
 
+
 # =====================================
 # CERTIFICATES PAGE
 # =====================================
@@ -388,53 +390,68 @@ elif page == "Certificates":
         "My Certificates",
         "Professional learning and achievements."
     )
-from pathlib import Path
-import base64
 
-# Inside Certificates page
+    for certificate in CERTIFICATES:
 
-for certificate in CERTIFICATES:
+        with st.container(border=True):
 
-    with st.container(border=True):
+            st.subheader(certificate["name"])
 
-        st.subheader(certificate["name"])
-        st.write(f'Issued by: {certificate["organization"]}')
-        st.write(certificate["description"])
+            st.write(
+                f'Issued by: {certificate["organization"]}'
+            )
 
-        file_path = Path(certificate["image"])
+            st.write(certificate["description"])
 
-        if file_path.exists():
+            file_path = Path(certificate["image"])
 
-            if file_path.suffix.lower() == ".pdf":
+            if file_path.exists():
 
-                pdf_data = base64.b64encode(
-                    file_path.read_bytes()
-                ).decode("utf-8")
+                if file_path.suffix.lower() == ".pdf":
 
-                st.markdown(
-                    f"""
-                    <iframe
-                        src="data:application/pdf;base64,{pdf_data}"
-                        width="100%"
-                        height="600"
-                        type="application/pdf">
-                    </iframe>
-                    """,
-                    unsafe_allow_html=True
-                )
+                    pdf_data = base64.b64encode(
+                        file_path.read_bytes()
+                    ).decode("utf-8")
 
-                st.download_button(
-                    "Download Certificate",
-                    data=file_path.read_bytes(),
-                    file_name=file_path.name,
-                    mime="application/pdf"
-                )
+                    st.markdown(
+                        f"""
+                        <iframe
+                            src="data:application/pdf;base64,{pdf_data}"
+                            width="100%"
+                            height="600"
+                            type="application/pdf">
+                        </iframe>
+                        """,
+                        unsafe_allow_html=True
+                    )
+
+                    st.download_button(
+                        "Download Certificate",
+                        data=file_path.read_bytes(),
+                        file_name=file_path.name,
+                        mime="application/pdf"
+                    )
+
+                else:
+                    show_image(str(file_path))
 
             else:
-                show_image(str(file_path))
+                st.warning("Certificate file not found.")
 
-        else:
-            st.warning("Certificate file not found.")
+
+# =====================================
+# EXPERIENCE PAGE
+# =====================================
+
+elif page == "Experience":
+
+    section_heading(
+        "Experience & Opportunities",
+        "My development journey and career goals."
+    )
+
+    for experience in EXPERIENCE:
+
     
 
                 
