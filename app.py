@@ -1,96 +1,107 @@
+    
 
-import streamlit as st
-from pathlib import Path
-import base64
+    st.markdown("### Contact Information")
 
-from data import (
-    PERSONAL_INFO,
-    SKILLS,
-    PROJECTS,
-    EDUCATION,
-    CERTIFICATES,
-    EXPERIENCE
-)
+    st.write(f"📍 {PERSONAL_INFO['location']}")
 
-from styles import load_css
+    if (
+        PERSONAL_INFO["email"]
+        and "YOUR_EMAIL" not in PERSONAL_INFO["email"]
+        and "@" in PERSONAL_INFO["email"]
+    ):
 
+        st.link_button(
+            "Send Me an Email",
+            "mailto:" + PERSONAL_INFO["email"]
+        )
 
-# =====================================
-# PAGE CONFIGURATION
-# =====================================
+    if valid_link(PERSONAL_INFO["github"]):
 
-st.set_page_config(
-    page_title="Mohammed Faseeh Ahmed | AI Developer",
-    page_icon="🤖",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
+        st.link_button(
+            "GitHub Profile",
+            PERSONAL_INFO["github"]
+        )
 
+    if valid_link(PERSONAL_INFO["linkedin"]):
 
-# =====================================
-# LOAD THEME
-# =====================================
+        st.link_button(
+            "LinkedIn Profile",
+            PERSONAL_INFO["linkedin"]
+        )
 
-if "dark_mode" not in st.session_state:
-    st.session_state.dark_mode = False
+    st.divider()
 
-st.markdown(
-    load_css(st.session_state.dark_mode),
-    unsafe_allow_html=True
-)
+    st.subheader("Send an Email")
 
+    with st.form("contact_form"):
 
-# =====================================
-# HELPER FUNCTIONS
-# =====================================
+        visitor_name = st.text_input("Your Name")
 
-def section_heading(title, subtitle=""):
+        visitor_email = st.text_input("Your Email")
 
-    st.markdown(
-        f"""
-        <div class="section-heading">{title}</div>
-        <div class="section-subtitle">{subtitle}</div>
-        """,
-        unsafe_allow_html=True
-    )
+        message = st.text_area("Your Message")
 
-
-def show_image(image_path, caption=None):
-
-    path = Path(image_path)
-
-    if path.exists():
-        st.image(
-            str(path),
-            caption=caption,
+        submitted = st.form_submit_button(
+            "Prepare Email",
             use_container_width=True
         )
 
+        if submitted:
 
-def show_pdf(pdf_path):
+            if (
+                visitor_name.strip()
+                and visitor_email.strip()
+                and message.strip()
+            ):
 
-    path = Path(pdf_path)
+                from urllib.parse import quote
 
-    if not path.exists():
-        st.warning("Certificate PDF file not found.")
-        return
+                subject = quote(
+                    f"Portfolio Contact from {visitor_name}"
+                )
 
-    with open(path, "rb") as pdf_file:
-        pdf_bytes = pdf_file.read()
+                body = quote(
+                    f"Name: {visitor_name}\n"
+                    f"Email: {visitor_email}\n\n"
+                    f"Message:\n{message}"
+                )
 
-    base64_pdf = base64.b64encode(pdf_bytes).decode("utf-8")
+                email = PERSONAL_INFO["email"]
 
-    pdf_html = f"""
-        <iframe
-            src="data:application/pdf;base64,{base64_pdf}"
-            width="100%"
-            height="650"
-            style="border: none;"
-            type="application/pdf">
-        </iframe>
-    
+                st.markdown(
+                    f"[Open Email App](mailto:{email}"
+                    f"?subject={subject}&body={body})"
+                )
 
-    st.components.v1.html(
-        pdf_html,
-        height=670,
-        scrolling=True
+                st.success(
+                    "Your email draft is ready. "
+                    "Open the link to send it."
+                )
+
+            else:
+
+                st.warning(
+                    "Please fill in all fields."
+                )
+
+
+# =====================================
+# FOOTER
+# =====================================
+
+st.divider()
+
+st.markdown(
+    f"""
+    <div class="footer">
+        <p>
+            © 2026 {PERSONAL_INFO["name"]}.
+            All Rights Reserved.
+        </p>
+        <p>
+            Built with Python and Streamlit.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
