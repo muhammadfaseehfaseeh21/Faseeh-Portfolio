@@ -476,6 +476,8 @@ elif page == "Experience":
     )
 
 
+
+
 # =====================================
 # CONTACT PAGE
 # =====================================
@@ -496,13 +498,15 @@ elif page == "Contact":
 
     st.write(f"📍 {PERSONAL_INFO['location']}")
 
-    if PERSONAL_INFO["email"]:
+    # Email Button
+    if PERSONAL_INFO.get("email"):
 
-    st.link_button(
-        "Send Me an Email",
-        "mailto:" + PERSONAL_INFO["email"]
-    )
+        st.link_button(
+            "Send Me an Email",
+            "mailto:" + PERSONAL_INFO["email"]
+        )
 
+    # GitHub Button
     if valid_link(PERSONAL_INFO["github"]):
 
         st.link_button(
@@ -510,6 +514,7 @@ elif page == "Contact":
             PERSONAL_INFO["github"]
         )
 
+    # LinkedIn Button
     if valid_link(PERSONAL_INFO["linkedin"]):
 
         st.link_button(
