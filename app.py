@@ -142,36 +142,32 @@ with st.sidebar:
 # HOME PAGE
 # =====================================
 
+
 if page == "Home":
 
-    
+    hero_html = f"""<div class="hero-card">
+    <p>WELCOME TO MY PORTFOLIO</p>
+    <h1>Hi, I'm {PERSONAL_INFO["name"]}</h1>
+    <h3>AI Developer & BS Computer Science Student</h3>
+    <p>{PERSONAL_INFO["tagline"]}</p>
+    <p>📍 {PERSONAL_INFO["location"]}</p>
+    <span class="status-tag">
+        Open to Internship Opportunities
+    </span>
+    </div>"""
+
     st.markdown(
-        dedent(f"""
-        <div class="hero-card">
-            <p>WELCOME TO MY PORTFOLIO</p>
-
-            <h1>Hi, I'm {PERSONAL_INFO["name"]}</h1>
-
-            <h3>AI Developer & BS Computer Science Student</h3>
-
-            <p>{PERSONAL_INFO["tagline"]}</p>
-
-            <p>📍 {PERSONAL_INFO["location"]}</p>
-
-            <span class="status-tag">
-                Open to Internship Opportunities
-            </span>
-        </div>
-        """),
+        hero_html,
         unsafe_allow_html=True
     )
-
 
     section_heading(
         "What I Do",
         "Exploring AI and building practical applications."
     )
 
+    
+    
     col1, col2, col3 = st.columns(3)
 
     with col1:
