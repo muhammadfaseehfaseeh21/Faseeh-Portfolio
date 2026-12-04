@@ -88,8 +88,11 @@ with st.sidebar:
         '<div class="profile-name">Mohammed Faseeh Ahmed</div>',
         unsafe_allow_html=True
     )
-
-    show_image("assets/picture.png")
+st.sidebar.image(
+    "assets/picture.png",
+    width=160
+)
+    
 
     st.caption("AI Developer | BS CS Student")
 
