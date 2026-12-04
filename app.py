@@ -89,7 +89,7 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
-    show_image("assets/profile.png")
+    show_image("assets/picture.png")
 
     st.caption("AI Developer | BS CS Student")
 
@@ -106,8 +106,7 @@ with st.sidebar:
             "Projects",
             "Certificates",
             "Experience",
-            "Contact",
-            "profile",
+            "Contact"
         ],
         label_visibility="collapsed"
     )
