@@ -1,5 +1,6 @@
 import streamlit as st
 from pathlib import Path
+from textwrap import dedent
 import base64
 
 
@@ -143,34 +144,28 @@ with st.sidebar:
 
 if page == "Home":
 
+    
     st.markdown(
-        f"""
+        dedent(f"""
         <div class="hero-card">
             <p>WELCOME TO MY PORTFOLIO</p>
 
-            <h1>
-                Hi, I'm {PERSONAL_INFO["name"]}
-            </h1>
+            <h1>Hi, I'm {PERSONAL_INFO["name"]}</h1>
 
-            <h3>
-                AI Developer & BS Computer Science Student
-            </h3>
+            <h3>AI Developer & BS Computer Science Student</h3>
 
-            <p>
-                {PERSONAL_INFO["tagline"]}
-            </p>
+            <p>{PERSONAL_INFO["tagline"]}</p>
 
-            <p>
-                📍 {PERSONAL_INFO["location"]}
-            </p>
+            <p>📍 {PERSONAL_INFO["location"]}</p>
 
             <span class="status-tag">
                 Open to Internship Opportunities
             </span>
         </div>
-        """,
+        """),
         unsafe_allow_html=True
     )
+
 
     section_heading(
         "What I Do",
