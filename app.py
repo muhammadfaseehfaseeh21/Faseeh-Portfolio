@@ -80,43 +80,37 @@ def valid_link(url):
 
 
 # =====================================
+# =====================================
 # SIDEBAR
 # =====================================
 
 with st.sidebar:
-
     st.markdown(
         '<div class="profile-name">Mohammed Faseeh Ahmed</div>',
         unsafe_allow_html=True
     )
 
     show_image("assets/picture.png")
-
     st.caption("AI Developer | BS CS Student")
-
     st.divider()
 
     st.markdown("### Navigation")
-    
-st.sidebar.image("picture.png", use_container_width=True)
 
-page = st.sidebar.radio(
-    "Go to",
-    [
-        "Home",
-        "About Me",
-        "Skills",
-        "Projects",
-        "Certificates",
-        "Experience",
-        "Contact",
-    ],
-    label_visibility="collapsed",
-)
-
+    page = st.radio(
+        "Go to",
+        [
+            "Home",
+            "About Me",
+            "Skills",
+            "Projects",
+            "Certificates",
+            "Experience",
+            "Contact",
+        ],
+        label_visibility="collapsed",
+    )
 
     st.divider()
-
     st.markdown("### Appearance")
 
     dark_mode = st.toggle(
@@ -125,23 +119,18 @@ page = st.sidebar.radio(
     )
 
     if dark_mode != st.session_state.dark_mode:
-
         st.session_state.dark_mode = dark_mode
-
         st.rerun()
 
     st.divider()
-
     st.caption("Portfolio Version 1.0")
 
     if valid_link(PERSONAL_INFO["github"]):
-
         st.link_button(
             "Visit GitHub",
             PERSONAL_INFO["github"],
             use_container_width=True
         )
-
 
 # =====================================
 # HOME PAGE
