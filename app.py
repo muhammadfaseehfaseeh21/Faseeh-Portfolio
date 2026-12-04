@@ -97,9 +97,8 @@ with st.sidebar:
     st.divider()
 
     st.markdown("### Navigation")
-
+    
 st.sidebar.image("picture.png", use_container_width=True)
-
 
 page = st.sidebar.radio(
     "Go to",
@@ -112,9 +111,9 @@ page = st.sidebar.radio(
         "Experience",
         "Contact",
     ],
+    label_visibility="collapsed",
 )
-        label_visibility="collapsed"
-    )
+
 
     st.divider()
 
