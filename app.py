@@ -98,17 +98,19 @@ with st.sidebar:
 
     st.markdown("### Navigation")
 st.sidebar.image("picture.png", use_container_width=True)
-    page = st.radio(
-        "Go to",
-        [
-            "Home",
-            "About Me",
-            "Skills",
-            "Projects",
-            "Certificates",
-            "Experience",
-            "Contact"
-        ],
+
+page = st.sidebar.radio(
+    "Go to",
+    [
+        "Home",
+        "About Me",
+        "Skills",
+        "Projects",
+        "Certificates",
+        "Experience",
+        "Contact",
+    ],
+)
         label_visibility="collapsed"
     )
 
