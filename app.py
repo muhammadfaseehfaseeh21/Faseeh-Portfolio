@@ -78,6 +78,7 @@ def valid_link(url):
     )
 
 
+
 # =====================================
 # SIDEBAR
 # =====================================
@@ -88,11 +89,8 @@ with st.sidebar:
         '<div class="profile-name">Mohammed Faseeh Ahmed</div>',
         unsafe_allow_html=True
     )
-st.sidebar.image(
-    "assets/picture.png",
-    width=160
-)
-    
+
+    show_image("assets/picture.png")
 
     st.caption("AI Developer | BS CS Student")
 
@@ -134,6 +132,7 @@ st.sidebar.image(
     st.caption("Portfolio Version 1.0")
 
     if valid_link(PERSONAL_INFO["github"]):
+
         st.link_button(
             "Visit GitHub",
             PERSONAL_INFO["github"],
